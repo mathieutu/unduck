@@ -1,0 +1,7 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "unduck",
+  "compatibility_date": "2026-12-01",
+  // Static files only: redirects run in the browser, so there is no Worker script.
+  "assets": { "directory": "./dist" }
+}

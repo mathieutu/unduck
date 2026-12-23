@@ -20,7 +20,7 @@ const hotBangs = __HOT_BANGS__;
 const query = new URLSearchParams(location.search).get("q")?.trim();
 
 if (query) {
-  const defaultTrigger = localStorage.getItem("default-bang") ?? "g";
+  const defaultTrigger = localStorage.getItem("default-bang") ?? "ddg";
   const redirect = (table: string, isComplete: boolean) => {
     const url = resolveRedirect(query, defaultTrigger, table, isComplete);
     if (url) location.replace(url);

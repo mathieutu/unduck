@@ -1,4 +1,11 @@
 [
+  { "t": "ddg", "d": "duckduckgo.com", "u": "https://duckduckgo.com/?q={{{s}}}" },
+  { "t": "lbc", "d": "www.leboncoin.fr", "u": "https://www.leboncoin.fr/recherche?text={{{s}}}" },
+  { "t": "legifrance", "d": "www.legifrance.gouv.fr", "u": "https://www.legifrance.gouv.fr/search/all?query={{{s}}}" },
+  { "t": "societe", "d": "www.societe.com", "u": "https://www.societe.com/recherche?champs={{{s}}}" },
+  { "t": "cf", "d": "developers.cloudflare.com", "u": "https://developers.cloudflare.com/?q={{{s}}}" },
+  { "t": "tw", "d": "tailwindcss.com/docs", "u": "https://duckduckgo.com/?q=site%3Atailwindcss.com%2Fdocs%20{{{s}}}" },
+  { "t": "vue", "d": "vuejs.org", "u": "https://duckduckgo.com/?q=site%3Avuejs.org%20{{{s}}}" },
   { "t": "t3", "d": "www.t3.chat", "u": "https://www.t3.chat/new?q={{{s}}}" },
   { "t": "npmx", "d": "npmx.dev", "u": "https://npmx.dev/search?q={{{s}}}" }
 ]

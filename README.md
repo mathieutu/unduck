@@ -19,3 +19,14 @@ The redirect code is inline in the HTML, with the 150 most popular bangs. Search
 The bang list comes from DuckDuckGo. To update it, run `pnpm sync-bangs` and commit the result.
 
 To add or override a bang, edit `scripts/custom-bangs.json` and run `pnpm sync-bangs`.
+
+## This fork
+
+Searches without a bang go to DuckDuckGo, and `scripts/custom-bangs.json` has extra bangs (ours first, so upstream merges stay clean).
+
+Cloudflare Workers Builds settings:
+
+- Build command: `pnpm sync-bangs && pnpm build`
+- Deploy command: `npx wrangler deploy`
+
+The build regenerates `public/bangs.txt`, so do not commit that file here. The repository and the site are public: do not add private URLs.
