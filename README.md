@@ -24,9 +24,6 @@ To add or override a bang, edit `scripts/custom-bangs.json` and run `pnpm sync-b
 
 Searches without a bang go to DuckDuckGo, and `scripts/custom-bangs.json` has extra bangs (ours first, so upstream merges stay clean). The homepage is `src/home.ts`, which replaces `src/main.ts`. It shows the custom bangs that have a name (`s`), and a searchable list of all bangs. A bang also works without a space at the end of a search (`vélo!lbc`), and with the exclamation mark after it (`lbc! vélo`). `public/opensearch.xml` lets browsers add the search engine, and has the address of the site.
 
-The site is https://unduck.mathieutu.dev, on Cloudflare Pages. Two Pages projects use this repository:
-
-- `unduck`: build command `pnpm sync-bangs && pnpm build`, output directory `dist`.
-- `unduck-redirect`: no build command, root directory `redirect`. It redirects https://search.mathieutu.dev (301).
+The site is https://unduck.mathieutu.dev, on Cloudflare Pages. The build command is `pnpm sync-bangs && pnpm build`, and the output directory is `dist`.
 
 The build regenerates `public/bangs.txt`, so do not commit that file here. The repository and the site are public: do not add private URLs.
