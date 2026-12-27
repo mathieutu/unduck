@@ -53,4 +53,7 @@ test("a partial table answers only what it knows", () => {
   assert.equal(resolveRedirect("hello", "g", hot, false), "https://www.google.com/search?q=hello");
   assert.equal(resolveRedirect("!ghr t3dotgg/unduck", "g", hot, false), undefined);
   assert.equal(resolveRedirect("hello", "ghr", hot, false), undefined);
+  // `!gh` is known, but `!ghr` comes first.
+  assert.equal(resolveRedirect("!ghr unduck !gh", "g", hot, false), undefined);
+  assert.equal(resolve("!ghr unduck !gh"), "https://github.com/unduck%20!gh");
 });

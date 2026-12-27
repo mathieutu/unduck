@@ -1,7 +1,7 @@
 // Homepage of this fork. It replaces main.ts, which stays as is to keep upstream merges clean.
 import customBangs from "../scripts/custom-bangs.json";
 import "./home.css";
-import { matchBang } from "./resolve.ts";
+import { findBang, matchBang } from "./resolve.ts";
 
 type Bang = { trigger: string; label: string; text: string };
 
@@ -95,9 +95,15 @@ function setupSearch(app: HTMLElement, input: HTMLInputElement, fullTable: Promi
   let allBangs: Bang[] = [];
   const list = app.querySelector<HTMLElement>(".bangs")!;
 
+  // Same setting and fallback as src/redirect.ts.
+  const defaultTrigger = localStorage.getItem("default-bang") ?? "ddg";
+  const getDefaultName = () =>
+    customBangs.find(({ t }) => t === defaultTrigger)?.s ??
+    (findBang(table, defaultTrigger) ?? findBang(table, "g"))!.domain.replace(/^www\./, "");
+
   const update = () => {
     const query = input.value;
-    const match = matchBang(query, table);
+    const match = matchBang(query, table, allBangs.length > 0);
 
     highlight.textContent = query;
     if (match?.bang) {
@@ -117,9 +123,9 @@ function setupSearch(app: HTMLElement, input: HTMLInputElement, fullTable: Promi
     showBangs(suggestions);
 
     if (match?.bang) destination.textContent = `Direction ${match.bang.domain.replace(/^www\./, "")}`;
-    else if (suggestions.length) destination.textContent = `!${prefix}… à compléter, sinon direction DuckDuckGo`;
-    else if (match && allBangs.length) destination.textContent = `!${match.trigger} n’existe pas, direction DuckDuckGo`;
-    else destination.textContent = "Sans bang, direction DuckDuckGo";
+    else if (suggestions.length) destination.textContent = `!${prefix}… à compléter, sinon direction ${getDefaultName()}`;
+    else if (match && allBangs.length) destination.textContent = `!${match.trigger} n’existe pas, direction ${getDefaultName()}`;
+    else destination.textContent = `Sans bang, direction ${getDefaultName()}`;
   };
 
   /** Without suggestions, shows the custom bangs that have a name (`s`). */
@@ -132,7 +138,11 @@ function setupSearch(app: HTMLElement, input: HTMLInputElement, fullTable: Promi
 
   const selectBang = (trigger: string) => {
     const query = input.value;
-    const { start, end } = matchBang(query, table) ?? { start: 0, end: 0 };
+    // The suggestions are for the bang being typed, even if there is another one before it.
+    const typed = query.match(TYPED_BANG);
+    const { start, end } = typed
+      ? { start: typed.index!, end: query.length }
+      : (matchBang(query, table, allBangs.length > 0) ?? { start: 0, end: 0 });
     const terms = `${query.slice(0, start).trimEnd()} ${query.slice(end).trimStart()}`.trim();
     input.value = `!${trigger} ${terms}`;
     input.focus();
