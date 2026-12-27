@@ -38,7 +38,14 @@ test("an unknown bang stays in the search", () => {
 });
 
 test("a bang inside a word is not a bang", () => {
-  assert.equal(resolve("Wacatac.B!gh"), "https://www.google.com/search?q=Wacatac.B!gh");
+  assert.equal(resolve("Wacatac.B!gh virus"), "https://www.google.com/search?q=Wacatac.B!gh%20virus");
+});
+
+test("a bang at the end does not need a space", () => {
+  assert.equal(resolve("unduck!gh"), "https://github.com/search?q=unduck");
+  assert.equal(resolve("t3 unduck!GH"), "https://github.com/search?q=t3%20unduck");
+  assert.equal(resolve("wow!nope"), "https://www.google.com/search?q=wow!nope");
+  assert.equal(resolve("wow!"), "https://www.google.com/search?q=wow!");
 });
 
 test("a partial table answers only what it knows", () => {

@@ -12,19 +12,32 @@ function findBang(table: string, trigger: string) {
 }
 
 /**
+ * Finds the bang in `query`, and its position. `bang` is undefined if the table does not have it.
+ * A bang is a separate word, or the end of the query (`vélo!lbc`).
+ */
+export function matchBang(query: string, table: string) {
+  const candidates = [/(?<=^|\s)!(\S+)/, /!([^\s!]+)$/].flatMap((pattern) => {
+    const match = query.match(pattern);
+    if (!match) return [];
+    const trigger = match[1].toLowerCase();
+    return [{ trigger, start: match.index!, end: match.index! + match[0].length, bang: findBang(table, trigger) }];
+  });
+  return candidates.find(({ bang }) => bang) ?? candidates[0];
+}
+
+/**
  * Returns the URL that `query` redirects to.
  *
  * `table` is the full bang table, or only its first lines. With a partial table
  * (`isComplete` false), the result is `undefined` when the table cannot give the answer.
  */
 export function resolveRedirect(query: string, defaultTrigger: string, table: string, isComplete: boolean) {
-  // The first `!bang` that is a separate word. `Wacatac.B!ml` is not a bang.
-  const match = query.match(/(?:^|\s)!(\S+)/);
-  const bang = match && findBang(table, match[1].toLowerCase());
+  const match = matchBang(query, table);
+  const bang = match?.bang;
   if (match && !bang && !isComplete) return undefined;
 
   // An unknown bang stays in the query: `css !important` is a search for both words.
-  const terms = bang ? (query.slice(0, match.index) + query.slice(match.index! + match[0].length)).trim() : query;
+  const terms = bang ? (query.slice(0, match.start).trimEnd() + query.slice(match.end)).trim() : query;
   const target = bang ?? findBang(table, defaultTrigger) ?? (isComplete ? findBang(table, "g") : undefined);
   if (!target) return undefined;
 
