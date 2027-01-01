@@ -22,7 +22,7 @@ To add or override a bang, edit `scripts/custom-bangs.json` and run `pnpm sync-b
 
 ## This fork
 
-Searches without a bang go to DuckDuckGo, and `scripts/custom-bangs.json` has extra bangs (ours first, so upstream merges stay clean). The homepage is `src/home.ts`, which replaces `src/main.ts`. It shows the custom bangs that have a name (`s`), and a searchable list of all bangs. A bang also works without a space at the end of a search (`vélo!lbc`). `public/opensearch.xml` lets browsers add the search engine, and has the address of the site.
+Searches without a bang go to DuckDuckGo, and `scripts/custom-bangs.json` has extra bangs (ours first, so upstream merges stay clean). The homepage is `src/home.ts`, which replaces `src/main.ts`. It shows the custom bangs that have a name (`s`), and a searchable list of all bangs. A bang also works without a space at the end of a search (`vélo!lbc`), and with the exclamation mark after it (`lbc! vélo`). `public/opensearch.xml` lets browsers add the search engine, and has the address of the site.
 
 The site is https://unduck.mathieutu.dev, on Cloudflare Pages. Two Pages projects use this repository:
 

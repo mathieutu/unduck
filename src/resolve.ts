@@ -13,21 +13,28 @@ export function findBang(table: string, trigger: string) {
 
 /**
  * Finds the bang in `query`, and its position. `bang` is undefined if the table does not have it.
- * A bang is a separate word, or the end of the query (`vélo!lbc`).
+ * A bang is a separate word (`!lbc` or `lbc!`), or the end of the query (`vélo!lbc`).
  *
- * If the first one is unknown, the one at the end is used. This needs the full table: a partial
- * one cannot tell that a bang does not exist.
+ * The patterns are in order of priority: if the bang of one is unknown, the next one is used.
+ * This needs the full table: a partial one cannot tell that a bang does not exist.
  */
 export function matchBang(query: string, table: string, isComplete: boolean) {
   // No lookbehind: Safari before 16.4 cannot parse it, and this runs inline.
-  const candidates = [/(^|\s)!(\S+)/, /()!([^\s!]+)$/].flatMap((pattern) => {
+  const candidates = [
+    /(^|\s)!(\S+)/,
+    /()!([^\s!]+)$/,
+    /(^|\s)([^\s!]+)!(?=\s|$)/,
+    /(^|\s)([^\s!]+)!$/,
+  ].flatMap((pattern) => {
     const match = query.match(pattern);
     if (!match) return [];
     const trigger = match[2].toLowerCase();
     const start = match.index! + match[1].length;
     return [{ trigger, start, end: match.index! + match[0].length, bang: findBang(table, trigger) }];
   });
-  return (isComplete && candidates.find(({ bang }) => bang)) || candidates[0];
+  if (!isComplete) return candidates[0];
+  // An unknown `wow!` is only a word, not a bang that does not exist.
+  return candidates.find(({ bang }) => bang) ?? candidates.find(({ start }) => query[start] === "!");
 }
 
 /**

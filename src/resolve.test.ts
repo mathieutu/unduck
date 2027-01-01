@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { resolveRedirect } from "./resolve.ts";
+import { matchBang, resolveRedirect } from "./resolve.ts";
 
 const table = [
   "",
@@ -48,10 +48,29 @@ test("a bang at the end does not need a space", () => {
   assert.equal(resolve("wow!"), "https://www.google.com/search?q=wow!");
 });
 
+test("the exclamation mark can be after the bang", () => {
+  assert.equal(resolve("gh! unduck"), "https://github.com/search?q=unduck");
+  assert.equal(resolve("t3 gh! unduck"), "https://github.com/search?q=t3%20unduck");
+  assert.equal(resolve("unduck GH!"), "https://github.com/search?q=unduck");
+  assert.equal(resolve("gh!"), "https://github.com");
+  assert.equal(resolve("wow! unduck gh!"), "https://github.com/search?q=wow!%20unduck");
+  assert.equal(resolve("wow! unduck"), "https://www.google.com/search?q=wow!%20unduck");
+  // `!gh` has priority over `gh!`.
+  assert.equal(resolve("ghr! unduck !gh"), "https://github.com/search?q=ghr!%20unduck");
+  assert.equal(resolve("css !important gh!"), "https://github.com/search?q=css%20!important");
+});
+
+test("an unknown word with an exclamation mark is not a bang", () => {
+  assert.equal(matchBang("wow! unduck", table, true), undefined);
+  assert.equal(matchBang("!wow unduck", table, true)?.trigger, "wow");
+});
+
 test("a partial table answers only what it knows", () => {
   assert.equal(resolveRedirect("!gh unduck", "g", hot, false), "https://github.com/search?q=unduck");
   assert.equal(resolveRedirect("hello", "g", hot, false), "https://www.google.com/search?q=hello");
   assert.equal(resolveRedirect("!ghr t3dotgg/unduck", "g", hot, false), undefined);
+  assert.equal(resolveRedirect("gh! unduck", "g", hot, false), "https://github.com/search?q=unduck");
+  assert.equal(resolveRedirect("ghr! t3dotgg/unduck", "g", hot, false), undefined);
   assert.equal(resolveRedirect("hello", "ghr", hot, false), undefined);
   // `!gh` is known, but `!ghr` comes first.
   assert.equal(resolveRedirect("!ghr unduck !gh", "g", hot, false), undefined);
