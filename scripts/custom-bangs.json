@@ -9,6 +9,7 @@
   { "t": "wtfr", "s": "Wiktionnaire", "d": "fr.wiktionary.org", "u": "https://fr.wiktionary.org/w/index.php?search={{{s}}}" },
   { "t": "cnrtl", "s": "CNRTL", "d": "www.cnrtl.fr", "u": "https://www.cnrtl.fr/definition/{{{s}}}" },
   { "t": "conj", "s": "Conjugaison", "d": "dictionnaire.lerobert.com/conjugaison", "u": "https://dictionnaire.lerobert.com/conjugaison/{{{s}}}" },
+  { "t": "cartes", "s": "Cartes", "d": "cartes.app", "u": "https://cartes.app/?q={{{s}}}" },
   { "t": "lbc", "s": "Leboncoin", "d": "www.leboncoin.fr", "u": "https://www.leboncoin.fr/recherche?text={{{s}}}" },
   { "t": "vinted", "s": "Vinted", "d": "www.vinted.fr", "u": "https://www.vinted.fr/catalog?search_text={{{s}}}" },
   { "t": "allocine", "s": "AlloCiné", "d": "www.allocine.fr", "u": "https://www.allocine.fr/rechercher/?q={{{s}}}" },
